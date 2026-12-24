@@ -1,15 +1,15 @@
 {
-  "tag": "loja-1.25.29-clientes-1.0.39",
-  "titulo": "Gestão Fácil 1.25.29 + Adega World 1.0.39",
+  "tag": "loja-1.25.30-clientes-1.0.39",
+  "titulo": "Gestão Fácil 1.25.30 + Adega World 1.0.39",
   "arquivos": [
     {
       "nome": "GESTAO-FACIL.apk",
-      "origem": "https://grhexwtpaapsblaeyrdv.supabase.co/storage/v1/object/public/divulgacao/gestao-facil-1.25.29.apk",
-      "sha256": "a3d0fd3d2b20426cc8d6454352fcaa33b986ae10b84e9c5a66e43a269a5609cd"
+      "origem": "https://grhexwtpaapsblaeyrdv.supabase.co/storage/v1/object/public/divulgacao/gestao-facil-1.25.30.apk",
+      "sha256": "fd4b2ba4089b86460b72602f765d7415ee0a6b1f2dc36fb2c305ad02e4f949ae"
     },
     {
       "nome": "ADEGA-WORLD.apk",
-      "origem": "https://grhexwtpaapsblaeyrdv.supabase.co/storage/v1/object/public/divulgacao/gestao-facil-clientes-1.0.39.apk",
+      "origem": "https://github.com/monteirorenato855-coder/gestao-facil-app/releases/download/loja-1.25.29-clientes-1.0.39/ADEGA-WORLD.apk",
       "sha256": "e5ebbdb777c87913bf422925fda3621b8886da56220b43b898ec3501fc511164"
     }
   ]
