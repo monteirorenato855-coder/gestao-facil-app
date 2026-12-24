@@ -1,0 +1,35 @@
+name: Publicar aplicativos
+on:
+  push:
+    branches: [main]
+    paths: ["versao.json", ".github/workflows/publicar.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e conferir os APKs
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, hashlib, pathlib
+          dados = json.load(open("versao.json"))
+          for arq in dados["arquivos"]:
+              subprocess.run(["curl","-fL","--retry","3","-o",arq["nome"],arq["origem"]], check=True)
+              h = hashlib.sha256(pathlib.Path(arq["nome"]).read_bytes()).hexdigest()
+              assert h == arq["sha256"], f"hash diferente: {arq['nome']}"
+              print(arq["nome"], "hash conferido")
+          PY
+      - name: Criar ou atualizar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python3 -c "import json;print(json.load(open('versao.json'))['tag'])")
+          TITULO=$(python3 -c "import json;print(json.load(open('versao.json'))['titulo'])")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" GESTAO-FACIL.apk ADEGA-WORLD.apk --clobber
+          else
+            gh release create "$TAG" GESTAO-FACIL.apk ADEGA-WORLD.apk --title "$TITULO" --notes "Download oficial dos aplicativos Gestão Fácil (loja) e Adega World (cliente). Instala por cima da versão anterior."
+          fi
